@@ -173,9 +173,9 @@ async function sync(request: Request, response: Response): Promise<void> {
       const teamPage: string = `https://fbref.com/en/squads/${team.id}/all_comps`;
       const gamesData: ProcessedGame[] = await getGamesData(teamPage, date);
       newGames.push(...gamesData);
-      if (index % 5 === 0) {
+      if (index % 3 === 0) {
         console.log("timeout");
-        sleep(29 * 1000);
+        sleep(30 * 1000);
       }
     }
 

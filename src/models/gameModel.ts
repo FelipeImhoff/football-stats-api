@@ -25,6 +25,7 @@ async function createGame({
   const homeTeamId: string = await getTeamId(homeTeam, true, gameLink);
   const awayTeamId: string = await getTeamId(awayTeam, false, gameLink);
 
+  console.log(competition);
   const game: GameWithoutId = {
     date: await formatDate(date),
     winner:

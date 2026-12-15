@@ -173,9 +173,11 @@ async function getManagers(page: Page): Promise<Managers> {
 
 // Pegando dados errados de jogos sem xG
 async function getGameData(game: Link): Promise<ScrappedGameData> {
+  let browser: Browser | null = null;
+  let page!: Page;
   try {
-    const browser: Browser = await puppeteer.launch({ headless: "new" });
-    const page: Page = await browser.newPage();
+    browser = await puppeteer.launch({ headless: "new" });
+    page = await browser.newPage();
     page.setUserAgent(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"
     );
@@ -185,6 +187,9 @@ async function getGameData(game: Link): Promise<ScrappedGameData> {
     });
 
     await page.setViewport({ width: 1080, height: 1024 });
+    await page.waitForSelector(
+      "#content > div.scorebox > div:nth-child(1) > div:nth-child(1) > strong > a"
+    );
     const managers: Managers = await getManagers(page);
     const stats: ScrappedGameData = await page.evaluate(
       (game, managers) => {
@@ -293,6 +298,19 @@ async function getGameData(game: Link): Promise<ScrappedGameData> {
     await browser.close();
     return stats;
   } catch (error) {
+    try {
+      const filename = `puppeteer-error-${Date.now()}.png`;
+      if (page) {
+        await page.screenshot({ path: filename, fullPage: true });
+        console.error(`Screenshot salvo na raiz: ${filename}`);
+      }
+    } catch (screenshotError) {
+      console.error("Falha ao capturar screenshot:", screenshotError);
+    } finally {
+      if (browser) {
+        await browser.close();
+      }
+    }
     console.error(error);
     throw error;
   }
