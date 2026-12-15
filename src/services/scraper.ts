@@ -208,8 +208,17 @@ async function getGameData(game: Link): Promise<ScrappedGameData> {
           date: game.date,
           gameLink: game.gameLink,
           season: game.season,
-          competition: document.querySelector("#content > div:nth-child(2) > a")
-            .innerHTML,
+          competition:
+            (
+              document.querySelector(
+                "#content > div:nth-child(2)"
+              ) as HTMLElement
+            ).innerText ??
+            (
+              document.querySelector(
+                "#content > div:nth-child(2) > a"
+              ) as HTMLElement
+            ).innerText,
           homeTeam: document.querySelector(
             "#content > div.scorebox > div:nth-child(1) > div > strong > a"
           ).innerHTML,
@@ -236,37 +245,37 @@ async function getGameData(game: Link): Promise<ScrappedGameData> {
                 .map((player) => {
                   if (player.querySelector("th > a") !== null) {
                     return {
-                      name: player.querySelector("th > a").innerHTML,
-                      minutesPlayed: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(6)`
-                      ).innerHTML,
-                      goals: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(7)`
-                      ).innerHTML,
-                      assists: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(8)`
-                      ).innerHTML,
-                      convertedPenalties: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(9)`
-                      ).innerHTML,
-                      attemptedPenalties: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(10)`
-                      ).innerHTML,
-                      shots: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(11)`
-                      ).innerHTML,
-                      shotsOnTarget: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(12)`
-                      ).innerHTML,
-                      xG: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(19)`
-                      ).innerHTML,
-                      npxG: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(20)`
-                      ).innerHTML,
-                      xAG: player.querySelector(
-                        `#stats_${teamSelector}_summary > tbody > tr > td:nth-child(21)`
-                      ).innerHTML,
+                      name: player.querySelector("th > a")?.innerHTML ?? "",
+                      minutesPlayed:
+                        player.querySelector("td:nth-child(6)")?.innerHTML ??
+                        "",
+                      goals:
+                        player.querySelector("td:nth-child(7)")?.innerHTML ??
+                        "",
+                      assists:
+                        player.querySelector("td:nth-child(8)")?.innerHTML ??
+                        "",
+                      convertedPenalties:
+                        player.querySelector("td:nth-child(9)")?.innerHTML ??
+                        "",
+                      attemptedPenalties:
+                        player.querySelector("td:nth-child(10)")?.innerHTML ??
+                        "",
+                      shots:
+                        player.querySelector("td:nth-child(11)")?.innerHTML ??
+                        "",
+                      shotsOnTarget:
+                        player.querySelector("td:nth-child(12)")?.innerHTML ??
+                        "",
+                      xG:
+                        player.querySelector("td:nth-child(19)")?.innerHTML ??
+                        "",
+                      npxG:
+                        player.querySelector("td:nth-child(20)")?.innerHTML ??
+                        "",
+                      xAG:
+                        player.querySelector("td:nth-child(21)")?.innerHTML ??
+                        "",
                     };
                   }
                 })

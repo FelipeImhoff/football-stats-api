@@ -13,8 +13,8 @@ export function chanceHomeWin(homeTeamData: Stats, awayTeamData: Stats) {
     awayTeamData.homeTeamWinPercentage
   );
   const differenceValue = homeTeamHomeTeamWin - awayTeamHomeTeamWin;
-
-  if (differenceValue > -2.45 && differenceValue < 25) {
+  const averageHomeWin = average(homeTeamHomeTeamWin, awayTeamHomeTeamWin);
+  if (averageHomeWin > 38 && differenceValue > -2.5 && differenceValue < 41) {
     return "Chance de vitória do time da casa";
   }
   return null;
